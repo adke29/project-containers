@@ -149,20 +149,20 @@ services:
       - ./config/redis/sentinel-entrypoint.sh:/etc/sentinel-entrypoint.sh:ro
       - ${VOLUME_DIR_PATH:-./volumes}/sentinel3-data:/data
 
-  minio:
+  rustfs:
     <<: *common
-    profiles: [ minio ]
-    image: quay.io/minio/minio:RELEASE.2025-04-22T22-12-26Z
-    command: server /data --console-address ":9001"
+    profiles: [ rustfs ]
+    image: rustfs/rustfs:1.0.7
     ports:
       - 9000:9000 # S3 API
       - 9001:9001 # Web console
     environment:
       <<: *common-env
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-admin}
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY:-admin}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-admin123}
+      RUSTFS_CONSOLE_ENABLE: "true"
     volumes:
-      - ${VOLUME_DIR_PATH:-./volumes}/minio-data:/data
+      - ${VOLUME_DIR_PATH:-./volumes}/rustfs-data:/data
 
   mongodb:
     <<: *common

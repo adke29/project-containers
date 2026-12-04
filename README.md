@@ -1,10 +1,10 @@
 # Project Containers
 
-A simple Docker Compose project that runs databases and minio that controlled using .env.
+A Docker Compose project for databases and RustFS object storage, configured through `.env`.
 
 ## Features
 
-- Minio Object Storage Container
+- RustFS Object Storage Container
 - Redis Container
 - MongoDB Container
 - MySQL Container
@@ -35,7 +35,7 @@ Create a `.env` file in the root directory like in .env.example:
 docker compose up -d
 ```
 
-- Minio will be available on port `9000` & `9001`
+- Enable the `rustfs` profile to use the S3 API on port `9000` and the web console on port `9001`.
 - MongoDB will be available on port `27017`
 - MySQL will be available on port `3306`
 - PostgreSQL will be available on port `5432`

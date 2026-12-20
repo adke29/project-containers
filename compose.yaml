@@ -152,7 +152,7 @@ services:
   rustfs:
     <<: *common
     profiles: [ rustfs ]
-    image: rustfs/rustfs:1.1.0
+    image: rustfs/rustfs:1.0.7
     ports:
       - 9000:9000 # S3 API
       - 9001:9001 # Web console
